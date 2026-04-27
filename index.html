@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOONCHARGE</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-left menu-btn" data-target="hero">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <div class="header-center">
+        <h1 class="logo">MoonCharge <span class="h2o">H<sub>2</sub>O</span></h1>
+    </div>
+
+    <div class="header-right">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-tiktok"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-youtube"></i>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section" id="hero">
+    <div id="canvas-container"></div>
+
+    <div class="hero-content">
+        <div class="middle-text-container">
+            <h2 class="central-title">ENERGIZED BY THE</h2>
+        </div>
+
+        <div class="top-text">
+            <h2 class="central-title2">FULL MOON</h2>
+        </div>
+
+        <div class="bottle-wrapper">
+            <img src="assets/botol-biru.png" class="bottle" alt="Blue Bottle" id="hero-bottle">
+        </div>
+
+        <div class="hero-bottom-row">
+            <div class="bottom-left">
+                <p class="description">
+                    Alkaline water infused with energy,<br>
+                    frequency, and intention.
+                </p>
+            </div>
+
+            <div class="bottom-right">
+                <button class="btn-shop">SHOP</button>
+                <button class="btn-explore">EXPLORE</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2 - BOTOL TANPA BOTOL BIRU -->
+<section class="second-section" id="second">
+    <div class="section-content">
+        <h2>More than water</h2>
+        <h2>A ritual of energy, balance, and alignment.</h2>
+        <p>Each bottle is charged under the full moon and designed to elevate both body and mind.</p>
+
+        <div class="bottle-row" id="bottleRow">
+            <!-- BOTOL DI SINI AKAN DI GENERATE VIA JAVASCRIPT (TANPA BOTOL BIRU) -->
+        </div>
+    </div>
+</section>
+
+<!-- SECTION - PRODUCT SLIDER FULLSIZE -->
+<section class="product-slider-section fullsize-slider" id="product-slider">
+    <div class="slider-bg" id="sliderBg"></div>
+    
+    <div class="slider-content">
+        <div class="slider-text">
+            <h2 class="product-title" id="productTitle">Lunar Blue</h2>
+            <p class="product-description" id="productDescription">
+                Hydration amplified by the full moon's energy. 
+                Infused with blue sapphire frequency for clarity and intuition.
+            </p>
+        </div>
+        <div class="container-batu">
+            <img src="assets/batu.png" alt="Crystal" class="batu">
+        </div>
+        
+        <div class="slider-visual">
+            <div class="product-bottle-wrapper">
+                <img src="assets/botol-biru2.png" alt="Product Bottle" class="product-bottle-img" id="productBottle">
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="slider-thumbnails" id="sliderThumbnails"></div>
+    
+    
+    
+    <div class="slider-dots" id="sliderDots"></div>
+    <img src="assets/batu.png" alt="Crystal" class="crystal-icon">
+</section>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

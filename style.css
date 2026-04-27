@@ -1,0 +1,673 @@
+/* --- RESET & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Arial', sans-serif;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #4495C5 0%, #0A408E 100%);
+    color: white;
+    scroll-behavior: smooth;
+}
+
+/* --- HEADER --- */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 5%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    justify-content: flex-start;
+    cursor: pointer;
+}
+
+.header-center {
+    text-align: center;
+}
+
+.header-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+    opacity: 0.8;
+}
+
+.header-right i {
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.header-right i:hover {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: -1px;
+}
+
+.h2o {
+    font-size: 1rem;
+    vertical-align: super;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#canvas-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.3) 100%);
+}
+
+.hero-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.middle-text-container {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    z-index: 2;
+}
+
+.central-title {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    line-height: 0.9;
+}
+
+.top-text {
+    position: absolute;
+    width: 100%;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 7;
+    text-align: center;
+}
+
+.central-title2 {
+    font-size: clamp(5rem, 11vw, 10rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    line-height: 0.9;
+}
+
+.bottle-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    will-change: transform;
+}
+
+.bottle {
+    height: 100%;
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.4));
+    pointer-events: auto;
+}
+
+.hero-bottom-row {
+    position: absolute;
+    background: linear-gradient(180deg, #00000000 0%,#00000000 25%, #00000000 50%, #000000 100%);
+    bottom: 0px;
+    left: 0;
+    width: 100%;
+    padding-inline: 5%;
+    padding-bottom: 50px;
+    padding-top: 300px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 4;
+}
+
+.bottom-left {
+    max-width: 400px;
+}
+
+.description {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+.bottom-right {
+    display: flex;
+    gap: 15px;
+    pointer-events: auto;
+}
+
+button {
+    padding: 15px 40px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-shop {
+    background: white;
+    color: #0A408E;
+}
+
+button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.btn-shop:hover {
+    background: #e0e0e0;
+}
+
+.btn-explore:hover {
+    background: white;
+    color: #0A408E;
+}
+
+/* --- SECOND SECTION --- */
+.second-section {
+    position: relative;
+    min-height: 100vh;
+    background: url('./assets/bg-water.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.section-content h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #535353;
+}
+
+.section-content p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-bottom: 60px;
+    color: #535353;
+}
+
+/* ======================================== */
+/* CSS BARU: Untuk memisahkan 2 botol kiri dan 2 botol kanan */
+/* ======================================== */
+.bottle-row {
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 80px;
+    flex-wrap: wrap;
+    opacity: 0;
+}
+
+.bottle-group {
+    display: flex;
+    gap: 50px;
+    align-items: flex-end;
+}
+
+.bottle-separator {
+    width: 120px;
+}
+
+.bottle-group img {
+    height: 300px;
+    width: auto;
+    opacity: 0;
+    transform: translateY(100px) scale(0.8);
+    filter: drop-shadow(0 10px 25px rgba(0,0,0,0.4));
+    transition: all 0.3s ease;
+    cursor: pointer;
+    object-fit: contain;
+}
+
+.bottle-group img:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* Responsive untuk mobile */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 15px 20px;
+    }
+
+    .hero-content {
+        padding: 0 20px;
+    }
+
+    .hero-bottom-row {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .bottom-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .bottle {
+        height: 50vh;
+    }
+
+    .section-content h2 {
+        font-size: 2rem;
+    }
+
+    .bottle-row {
+        margin-top: 60px;
+        gap: 30px;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .bottle-group {
+        gap: 30px;
+        justify-content: center;
+    }
+    
+    .bottle-separator {
+        width: 100%;
+        height: 30px;
+    }
+    
+    .bottle-group img {
+        height: 130px;
+    }
+}
+
+/* ======================================== */
+/* PRODUCT SLIDER FULLSIZE */
+/* ======================================== */
+
+.product-slider-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.fullsize-slider {
+    min-height: 100vh;
+    height: 100vh;
+}
+
+.slider-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.slider-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 0 5%;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+}
+
+.slider-text {
+    color: white;
+    padding-right: 40px;
+}
+
+.product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 10px 24px;
+    border-radius: 60px;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.crystal-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.product-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.product-description {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    opacity: 0.92;
+    margin-bottom: 45px;
+    max-width: 500px;
+}
+
+.product-shop-btn {
+    background: white;
+    color: #1a1a2e;
+    border: none;
+    padding: 16px 42px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+}
+
+.product-shop-btn:hover {
+    transform: translateX(12px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    background: #f0f0f0;
+}
+
+.slider-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.product-bottle-img {
+    width: 200px;
+    rotate: -10deg;
+    height: auto;
+    filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.35));
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: floatBottle 3s ease-in-out infinite;
+}
+
+@keyframes floatBottle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+}
+
+.slider-thumbnails {
+    position: absolute;
+    bottom: 40px;
+    left: 5%;
+    display: flex;
+    gap: 16px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.thumbnail-item {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    opacity: 0.7;
+}
+
+.thumbnail-item.active {
+    border-color: white;
+    transform: scale(1.15);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+    opacity: 1;
+}
+
+.thumbnail-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    display: block;
+}
+
+.thumbnail-item:hover {
+    transform: scale(1.08);
+    opacity: 1;
+}
+
+.container-batu {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.batu {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    color: white;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.slider-nav:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+    left: 30px;
+}
+
+.next {
+    right: 30px;
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 45px;
+    right: 45px;
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    width: 36px;
+    border-radius: 6px;
+    background: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .product-slider-section {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .slider-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 100px 5% 120px;
+        gap: 40px;
+    }
+    
+    .slider-text {
+        padding-right: 0;
+        text-align: center;
+    }
+    
+    .product-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .product-badge {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .product-bottle-img {
+        width: 60%;
+        max-width: 280px;
+    }
+    
+    .slider-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .prev {
+        left: 15px;
+    }
+    
+    .next {
+        right: 15px;
+    }
+    
+    .slider-dots {
+        bottom: 25px;
+        right: 50%;
+        transform: translateX(50%);
+    }
+    
+    .slider-thumbnails {
+        bottom: 80px;
+        padding: 8px 16px;
+        gap: 10px;
+    }
+    
+    .thumbnail-item img {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slider-content {
+        padding: 80px 4% 140px;
+    }
+    
+    .product-title {
+        font-size: 1.8rem;
+    }
+    
+    .product-description {
+        font-size: 0.85rem;
+    }
+    
+    .product-shop-btn {
+        padding: 12px 30px;
+        font-size: 0.85rem;
+    }
+    
+    .thumbnail-item img {
+        width: 38px;
+        height: 38px;
+    }
+    
+    .slider-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 0.85rem;
+    }
+}
